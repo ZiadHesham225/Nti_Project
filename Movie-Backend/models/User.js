@@ -27,10 +27,6 @@ const userSchema = new mongoose.Schema({
       type: String,
       enum: ['user' , 'admin'],
       default: 'user'
-  },
-  created_date: {
-    type: Date,
-    default: Date.now
   }
 }, {
   timestamps: true,

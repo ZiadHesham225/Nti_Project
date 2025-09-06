@@ -1,15 +1,13 @@
 const express = require("express");
 const mongoose = require("mongoose");
 
-const swagger = require('swagger-ui-express');
-const swaggerDocs = require('./swagger.json');
 const app = express();
 app.use(express.json());
 
+// User routes
+const userRoutes = require('./routes/user.route');
+app.use('/users', userRoutes);
 
-app.use(express.static('./Static'))
-
-app.use('/api-docs' , swagger.serve , swagger.setup(swaggerDocs));
 
 mongoose.connect("mongodb://127.0.0.1:27017/MoviesDB",)
   .then(() => {
